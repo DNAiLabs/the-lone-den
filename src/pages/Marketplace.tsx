@@ -143,7 +143,8 @@ export default function Marketplace() {
                 <Link
                   key={c.id}
                   to={`/marketplace?c=${encodeURIComponent(c.category)}`}
-                  className="group relative block bg-card overflow-hidden"
+                  data-reveal
+                  className="lift group relative block bg-card overflow-hidden"
                 >
                   <div className="relative aspect-[3/4] overflow-hidden">
                     <img

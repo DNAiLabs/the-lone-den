@@ -5,7 +5,7 @@ import { PageShell, RequireAuth, inputCls, labelCls, btnPrimary, btnGhost } from
 import { useAuth } from "@/lib/auth";
 import { supabase, isDemoMode } from "@/lib/supabase";
 import {
-  LISTING_CATEGORIES, SIZE_OPTIONS, MAX_PHOTOS, categoryLabel, fetchListing, uploadImage,
+  LISTING_CATEGORIES, ADMIN_CATEGORIES, SIZE_OPTIONS, MAX_PHOTOS, categoryLabel, fetchListing, uploadImage,
   type ListingCategory, type ListingStatus,
 } from "@/lib/listings";
 
@@ -16,7 +16,8 @@ function Editor() {
   const { id } = useParams();
   const editing = !!id;
   const nav = useNavigate();
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
+  const cats = profile?.is_admin ? [...LISTING_CATEGORIES, ...ADMIN_CATEGORIES] : LISTING_CATEGORIES;
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [brand, setBrand] = useState("");
@@ -140,7 +141,7 @@ function Editor() {
         <div>
           <label className={labelCls}>CATEGORY</label>
           <div className="flex flex-wrap gap-2">
-            {LISTING_CATEGORIES.map((c) => (
+            {cats.map((c) => (
               <button key={c} type="button" onClick={() => setCategory(c)}
                 className={`font-display text-[10px] tracking-[0.3em] px-3 py-2 border transition-colors ${category === c ? "border-gold text-gold" : "border-border text-foreground/80 hover:border-gold"}`}>
                 {categoryLabel(c).toUpperCase()}

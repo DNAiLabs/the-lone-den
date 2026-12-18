@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -16,8 +17,20 @@ import MyListings from "./pages/seller/MyListings.tsx";
 import SellNew from "./pages/seller/SellNew.tsx";
 import ListingDetail from "./pages/ListingDetail.tsx";
 import SellerProfile from "./pages/SellerProfile.tsx";
+import ProductPage from "./pages/ProductPage.tsx";
+import InstallPrompt from "./components/InstallPrompt";
+import MobileBottomBar from "./components/MobileBottomBar";
+import { RevealObserver } from "./lib/motion";
+import Shop from "./pages/Shop.tsx";
+import SellHub from "./pages/SellHub.tsx";
 
 const queryClient = new QueryClient();
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -25,13 +38,17 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <InstallPrompt />
       <BrowserRouter>
+        <RevealObserver />
+        <ScrollToTop />
+        <MobileBottomBar />
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<Index />} />
-          <Route path="/shop" element={<Index />} />
+          <Route path="/shop" element={<Shop />} />
           <Route path="/marketplace" element={<Marketplace />} />
-          <Route path="/sell" element={<SellNew />} />
+          <Route path="/sell" element={<SellHub />} />
           <Route path="/sell/new" element={<SellNew />} />
           <Route path="/sell/:id/edit" element={<SellNew />} />
           <Route path="/login" element={<Login />} />
@@ -40,6 +57,7 @@ const App = () => (
           <Route path="/account" element={<Account />} />
           <Route path="/account/listings" element={<MyListings />} />
           <Route path="/listing/:id" element={<ListingDetail />} />
+          <Route path="/product/:slug" element={<ProductPage />} />
           <Route path="/u/:username" element={<SellerProfile />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

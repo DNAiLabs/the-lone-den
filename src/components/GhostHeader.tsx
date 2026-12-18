@@ -7,8 +7,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const navItems = [
-  { label: "THE SHOP", to: "/marketplace" },
-  { label: "SELL", to: "/sell/new" },
+  { label: "SHOP", to: "/shop" },
+  { label: "WOLF N THORNS", to: "/shop?brand=wnt" },
+  { label: "SOFISTICATED ANARCHY", to: "/shop?brand=sa" },
+  { label: "DESIGNERS", to: "/marketplace" },
+  { label: "SELL", to: "/sell" },
 ];
 
 function UserArea({ mobile }: { mobile?: boolean }) {
@@ -49,7 +52,8 @@ function UserArea({ mobile }: { mobile?: boolean }) {
 
 export default function GhostHeader() {
   const [scrolled, setScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const here = pathname + search;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -66,21 +70,21 @@ export default function GhostHeader() {
     >
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10 h-16 flex items-center justify-between">
         <Link
-          to="/app"
-          className="font-display text-xl tracking-[0.32em] text-foreground hover:text-gold transition-colors"
+          to="/"
+          className="font-display text-lg md:text-xl tracking-[0.32em] text-foreground hover:text-gold transition-colors"
           aria-label="THE LONE DEN — Home"
         >
           THE&nbsp;LONE&nbsp;DEN
         </Link>
 
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {navItems.map((item) => {
-            const active = pathname === item.to;
+            const active = here === item.to || (item.to === "/sell" && pathname.startsWith("/sell"));
             return (
               <NavLink
                 key={item.label}
                 to={item.to}
-                className={`font-display text-[11px] tracking-[0.4em] transition-colors relative ${
+                className={`font-display text-[10px] xl:text-[11px] tracking-[0.3em] transition-colors relative py-3 ${
                   active ? "text-gold" : "text-foreground/85 hover:text-gold"
                 }`}
               >
@@ -93,11 +97,14 @@ export default function GhostHeader() {
               </NavLink>
             );
           })}
+          <span className="font-display text-[10px] xl:text-[11px] tracking-[0.3em] text-foreground/40 cursor-default" title="Vinyl, record players and lifestyle goods from The Lone Den">
+            DEN GOODS <span className="text-[8px] tracking-[0.3em] text-gold align-top">SOON</span>
+          </span>
           <UserArea />
         </nav>
 
         <button
-          className="md:hidden font-display text-[11px] tracking-[0.4em] text-foreground/85 hover:text-gold"
+          className="lg:hidden min-h-[44px] min-w-[44px] font-display text-[11px] tracking-[0.4em] text-foreground/85 hover:text-gold"
           onClick={() => {
             const el = document.getElementById("mobile-nav");
             el?.classList.toggle("hidden");
@@ -108,17 +115,19 @@ export default function GhostHeader() {
         </button>
       </div>
 
-      <div id="mobile-nav" className="hidden md:hidden ghost-nav border-t border-border">
+      <div id="mobile-nav" className="hidden lg:hidden bg-background/95 backdrop-blur border-t border-border">
         <div className="px-6 py-6 flex flex-col gap-5">
           {navItems.map((item) => (
             <NavLink
               key={item.label}
               to={item.to}
-              className="font-display text-sm tracking-[0.4em] text-foreground hover:text-gold"
+              onClick={() => document.getElementById("mobile-nav")?.classList.add("hidden")}
+              className="font-display text-sm tracking-[0.4em] text-foreground hover:text-gold py-2"
             >
               {item.label}
             </NavLink>
           ))}
+          <span className="font-display text-sm tracking-[0.4em] text-foreground/40">DEN GOODS — COMING SOON</span>
           <UserArea mobile />
         </div>
       </div>

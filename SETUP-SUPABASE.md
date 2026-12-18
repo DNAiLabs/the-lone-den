@@ -70,6 +70,15 @@ The gold "demo mode" banner disappears once the keys are in.
 
 ---
 
+## Step 7 — Make yourself the Den admin (for Den Goods)
+
+Outside designers can only post clothing. Accessories and lifestyle goods (vinyl, record players…) can only be posted by a Lone Den admin.
+
+1. Sign up on the site with your own email first (Step 6).
+2. In Supabase, left sidebar → **Table Editor** → **profiles**.
+3. Find your row, double-click the **is_admin** cell, set it to **true**, and click **Save**.
+4. Sign out and back in on the site. When you post a piece you'll now also see **Accessories** and **Lifestyle**.
+
 ### Good to know
 - **Free tier limits:** 50,000 monthly users, 500 MB database, 1 GB photo storage. Photos are shrunk to ~1600px before upload, so that's thousands of listings.
 - **Free projects pause after 1 week with no visits.** If that happens, log into Supabase and click **Restore** — nothing is lost.

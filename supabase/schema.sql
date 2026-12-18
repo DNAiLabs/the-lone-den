@@ -10,6 +10,7 @@ create table if not exists public.profiles (
   avatar_url text,
   instagram text,
   contact_email text,
+  is_admin boolean not null default false,  -- The Lone Den staff; set by hand in Table Editor
   created_at timestamptz not null default now()
 );
 
@@ -20,7 +21,7 @@ create table if not exists public.listings (
   title text not null check (char_length(title) between 1 and 120),
   description text,
   brand text,
-  category text not null check (category in ('hoodie','tee','pants','jacket','hat','accessories','other')),
+  category text not null check (category in ('hoodie','tee','pants','jacket','hat','other','accessories','lifestyle')),
   price_cents integer not null check (price_cents >= 0),
   sizes text[] not null default '{}',
   images text[] not null default '{}',
@@ -40,6 +41,15 @@ drop policy if exists "users insert own profile" on public.profiles;
 create policy "users insert own profile" on public.profiles for insert with check (auth.uid() = id);
 drop policy if exists "users update own profile" on public.profiles;
 create policy "users update own profile" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
+-- Users can edit their profile but never their own is_admin flag.
+revoke update on public.profiles from anon, authenticated;
+grant update (username, display_name, bio, avatar_url, instagram, contact_email) on public.profiles to authenticated;
+
+create or replace function public.is_admin(uid uuid)
+returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce((select is_admin from public.profiles where id = uid), false);
+$$;
+
 drop policy if exists "users delete own profile" on public.profiles;
 create policy "users delete own profile" on public.profiles for delete using (auth.uid() = id);
 
@@ -48,9 +58,12 @@ drop policy if exists "read listings" on public.listings;
 create policy "read listings" on public.listings for select
   using (status in ('active','sold') or auth.uid() = seller_id);
 drop policy if exists "sellers insert own listings" on public.listings;
-create policy "sellers insert own listings" on public.listings for insert with check (auth.uid() = seller_id);
+-- Outside sellers post clothing only; accessories / lifestyle goods (Den Goods) are admin-only.
+create policy "sellers insert own listings" on public.listings for insert
+  with check (auth.uid() = seller_id and (category not in ('accessories','lifestyle') or public.is_admin(auth.uid())));
 drop policy if exists "sellers update own listings" on public.listings;
-create policy "sellers update own listings" on public.listings for update using (auth.uid() = seller_id) with check (auth.uid() = seller_id);
+create policy "sellers update own listings" on public.listings for update using (auth.uid() = seller_id)
+  with check (auth.uid() = seller_id and (category not in ('accessories','lifestyle') or public.is_admin(auth.uid())));
 drop policy if exists "sellers delete own listings" on public.listings;
 create policy "sellers delete own listings" on public.listings for delete using (auth.uid() = seller_id);
 

@@ -48,7 +48,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 
 export function ListingCard({ l, showStatus }: { l: Listing; showStatus?: boolean }) {
   return (
-    <Link to={`/listing/${l.id}`} className="group relative block bg-card overflow-hidden">
+    <Link to={`/listing/${l.id}`} data-reveal className="lift group relative block bg-card overflow-hidden">
       <div className="relative aspect-[3/4] overflow-hidden bg-muted">
         {l.images[0] ? (
           <img src={l.images[0]} alt={l.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />

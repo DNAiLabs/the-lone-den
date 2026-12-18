@@ -1,7 +1,10 @@
 import { supabase } from "./supabase";
 
-export const LISTING_CATEGORIES = ["hoodie", "tee", "pants", "jacket", "hat", "accessories", "other"] as const;
-export type ListingCategory = (typeof LISTING_CATEGORIES)[number];
+/** What outside sellers can post: clothing only. */
+export const LISTING_CATEGORIES = ["hoodie", "tee", "pants", "jacket", "hat", "other"] as const;
+/** Den Goods (accessories, vinyl, record players…) — posted by The Lone Den admins only. */
+export const ADMIN_CATEGORIES = ["accessories", "lifestyle"] as const;
+export type ListingCategory = (typeof LISTING_CATEGORIES)[number] | (typeof ADMIN_CATEGORIES)[number];
 export type ListingStatus = "active" | "sold" | "draft";
 export const SIZE_OPTIONS = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "OS"];
 export const BUCKET = "listing-images";
@@ -15,6 +18,7 @@ export type Profile = {
   avatar_url: string | null;
   instagram: string | null;
   contact_email: string | null;
+  is_admin?: boolean;
   created_at: string;
 };
 
@@ -38,7 +42,8 @@ const withSeller = "*, seller:profiles(*)";
 export const formatPrice = (cents: number) =>
   `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
-export const categoryLabel = (c: string) => (c === "accessories" ? "Accessories" : c.charAt(0).toUpperCase() + c.slice(1) + (c === "pants" || c === "other" ? "" : "s"));
+const LABELS: Record<string, string> = { hoodie: "Hoodies", tee: "Tees", pants: "Pants", jacket: "Jackets", hat: "Hats", other: "Other apparel", accessories: "Accessories", lifestyle: "Lifestyle" };
+export const categoryLabel = (c: string) => LABELS[c] ?? c;
 
 export async function fetchActiveListings(category?: string | null): Promise<Listing[]> {
   if (!supabase) return [];
