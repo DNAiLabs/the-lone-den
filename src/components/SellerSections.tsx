@@ -205,13 +205,13 @@ export default function SellerSections() {
                         <span className="transition-transform group-hover:translate-y-1">↓</span>
                       </a>
                     ) : (
-                      <a
-                        href="#shop"
+                      <Link
+                        to="/shop"
                         className="inline-flex items-center gap-3 border border-foreground/30 font-display text-[11px] tracking-[0.4em] px-6 py-4 hover:border-gold hover:text-gold transition-colors duration-500"
                       >
                         PREVIEW DROP
-                        <span className="transition-transform group-hover:translate-y-1">↓</span>
-                      </a>
+                        <span className="transition-transform group-hover:translate-x-1">→</span>
+                      </Link>
                     )}
                   </div>
                 </div>
