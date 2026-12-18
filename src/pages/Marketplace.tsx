@@ -3,6 +3,7 @@ import { useSearchParams, Link } from "react-router-dom";
 import GhostHeader from "@/components/GhostHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { collections, categories } from "@/data/collections";
+import CommunityListings from "@/components/CommunityListings";
 
 export default function Marketplace() {
   const [params, setParams] = useSearchParams();
@@ -117,13 +118,13 @@ export default function Marketplace() {
           <div className="border border-border p-5">
             <p className="font-display text-[10px] tracking-[0.4em] text-gold mb-2">SELLERS</p>
             <p className="text-sm text-foreground/80 mb-4 leading-relaxed">
-              List your archive. 8 photos + 1 video per piece.
+              List your pieces. Up to 6 photos each, free to post.
             </p>
             <Link
-              to="/sell"
+              to="/sell/new"
               className="inline-flex items-center gap-2 font-display text-[11px] tracking-[0.4em] text-foreground hover:text-gold"
             >
-              OPEN DASHBOARD →
+              POST A PIECE →
             </Link>
           </div>
         </aside>
@@ -182,6 +183,8 @@ export default function Marketplace() {
           )}
         </div>
       </section>
+
+      <CommunityListings />
 
       <SiteFooter />
     </div>

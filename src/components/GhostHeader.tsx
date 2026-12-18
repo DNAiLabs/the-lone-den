@@ -1,11 +1,51 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/lib/auth";
+import { Avatar } from "@/components/den-ui";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navItems = [
   { label: "THE SHOP", to: "/marketplace" },
-  { label: "SELL", to: "/sell" },
-  { label: "ACCOUNT", to: "/account" },
+  { label: "SELL", to: "/sell/new" },
 ];
+
+function UserArea({ mobile }: { mobile?: boolean }) {
+  const { user, profile, signOut } = useAuth();
+  const nav = useNavigate();
+  const linkCls = mobile
+    ? "font-display text-sm tracking-[0.4em] text-foreground hover:text-gold"
+    : "font-display text-[11px] tracking-[0.4em] text-foreground/85 hover:text-gold transition-colors";
+  if (!user) return <Link to="/login" className={linkCls}>SIGN IN</Link>;
+  const name = profile?.display_name || profile?.username || user.email || "Account";
+  const logout = async () => { await signOut(); nav("/marketplace"); };
+  if (mobile)
+    return (
+      <>
+        <Link to="/account" className={linkCls}>ACCOUNT</Link>
+        <Link to="/account/listings" className={linkCls}>MY LISTINGS</Link>
+        <button onClick={logout} className={`${linkCls} text-left`}>SIGN OUT</button>
+      </>
+    );
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="rounded-full focus:outline-none focus-visible:ring-1 focus-visible:ring-gold" aria-label="Account menu">
+        <Avatar url={profile?.avatar_url} name={name} size={32} />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuLabel className="truncate">{profile ? `@${profile.username}` : name}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => nav("/account")}>Profile</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => nav("/account/listings")}>My listings</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => nav("/sell/new")}>Post a piece</DropdownMenuItem>
+        {profile && <DropdownMenuItem onSelect={() => nav(`/u/${profile.username}`)}>My seller page</DropdownMenuItem>}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={logout}>Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 export default function GhostHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -53,6 +93,7 @@ export default function GhostHeader() {
               </NavLink>
             );
           })}
+          <UserArea />
         </nav>
 
         <button
@@ -78,6 +119,7 @@ export default function GhostHeader() {
               {item.label}
             </NavLink>
           ))}
+          <UserArea mobile />
         </div>
       </div>
     </header>
