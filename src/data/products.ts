@@ -149,7 +149,11 @@ function buildColors(slug: string, brand: BrandId, image: string, extra?: Extra)
   const names = extra?.only ?? PALETTE[paletteFor(slug, brand)];
   const ordered = extra?.photo ? [extra.photo, ...names.filter((n) => n !== extra.photo)] : names;
   const photo = extra?.photo ?? (extra?.only?.length === 1 ? extra.only[0] : undefined);
-  return ordered.map((name) => ({ name, hex: HEX[name] ?? "#888888", ...(name === photo ? { image } : {}) }));
+  return ordered.map((name) => {
+    const variant = img(`${slug}--${name.toLowerCase().replace(/\s+/g, "-")}`);
+    const pic = name === photo ? image : variant;
+    return { name, hex: HEX[name] ?? "#888888", ...(pic ? { image: pic } : {}) };
+  });
 }
 
 export const products: Product[] = list.map(([slug, name, brand, extra]) => {
