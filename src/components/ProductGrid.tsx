@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { brands, type Product } from "@/data/products";
 import { EditionBadge } from "@/components/OneOfOne";
 import { money } from "@/lib/cart";
+import SwapImage from "@/components/SwapImage";
 
 export type Tone = "light" | "dark" | "heather";
 
@@ -19,7 +20,7 @@ export default function ProductGrid({ items, tone }: { items: Product[]; tone: T
       {items.map((p, i) => (
         <article key={p.slug} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 4) * 70}ms` }} className={`lift group flex flex-col border ${t.card}`}>
           <Link to={`/product/${p.slug}`} className="relative block aspect-square overflow-hidden bg-[hsl(var(--sand)/0.25)]" aria-label={`View ${p.name}`}>
-            <img src={p.image} alt={`${p.name} by ${brands[p.brand].name}`} loading="lazy" width={1000} height={1000}
+            <SwapImage src={p.image} altSrc={p.gallery?.[0]} alt={`${p.name} by ${brands[p.brand].name}`} loading="lazy" width={1000} height={1000}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
             <span className={`absolute top-2 left-2 sm:top-3 sm:left-3 font-display text-[8px] sm:text-[9px] tracking-[0.3em] px-2 py-1 ${t.badge}`}>
               {p.capsule === "gemini" ? "♊ GEMINI" : "DROP 001"}

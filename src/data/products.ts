@@ -4,6 +4,12 @@ const img = (slug: string) => {
   const hit = Object.entries(imgs).find(([k]) => k.endsWith(`/${slug}.webp`));
   return hit ? hit[1] : "";
 };
+/** Extra photos for a product: any `<slug>-model.webp` / `<slug>-model-2.webp` in src/assets/products. */
+const galleryFor = (slug: string) =>
+  Object.entries(imgs)
+    .filter(([k]) => new RegExp(`/${slug}-model(-\\d+)?\\.webp$`).test(k))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([, v]) => v);
 
 export type BrandId = "wnt" | "sa" | "dtn";
 
@@ -34,6 +40,8 @@ export type Product = {
   edition?: string;
   /** Sub-collection, e.g. the DANTANA Gemini capsule. */
   capsule?: "gemini";
+  /** Extra images after the product shot (on-model / lifestyle). Product shot stays `image`. */
+  gallery?: string[];
 };
 
 // ── Colors ──
@@ -147,6 +155,7 @@ function buildColors(slug: string, brand: BrandId, image: string, extra?: Extra)
 export const products: Product[] = list.map(([slug, name, brand, extra]) => {
   const image = img(slug);
   const { photo: _p, only: _o, ...rest } = extra ?? {};
+  const gallery = extra?.gallery ?? galleryFor(slug);
   return {
     slug,
     name,
@@ -156,6 +165,7 @@ export const products: Product[] = list.map(([slug, name, brand, extra]) => {
     colors: buildColors(slug, brand, image, extra),
     ...rest,
     edition: extra?.edition ?? (extra?.handCut ? "1 of 1" : undefined),
+    ...(gallery.length ? { gallery } : {}),
   };
 });
 

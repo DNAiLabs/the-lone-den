@@ -10,6 +10,8 @@ import { brandHref, brands, type BrandId } from "@/data/products";
 import { submitWaitlist } from "@/lib/submissions";
 import { useMeta } from "@/lib/useMeta";
 import OneOfOne, { EditionBadge } from "@/components/OneOfOne";
+import SwapImage from "@/components/SwapImage";
+import ProductGallery from "@/components/ProductGallery";
 
 export default function ProductPage() {
   const { slug = "" } = useParams();
@@ -75,14 +77,26 @@ export default function ProductPage() {
       <section className="mx-auto max-w-[1400px] px-5 lg:px-10 pt-24 md:pt-28 pb-16 space-y-4">
         <Link to={brandHref(p.brand)} className="inline-flex min-h-[44px] items-center font-display text-[10px] tracking-[0.4em] text-muted-foreground hover:text-gold">← {p.brandName.toUpperCase()}</Link>
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12">
-          <div className="relative aspect-square bg-[hsl(var(--cream))] overflow-hidden lg:sticky lg:top-24 self-start">
-            <img key={shownImage} src={shownImage} alt={`${p.name} by ${p.brandName}${color ? `, ${color}` : ""}`} className="absolute inset-0 h-full w-full object-cover animate-in fade-in duration-300" />
-            {color && !chosen?.image && <span className="absolute bottom-4 right-4 font-display text-[9px] tracking-[0.3em] px-2 py-1 bg-black/75 text-white">{p.colors.find((c) => c.image) ? `SHOWN IN ${p.colors.find((c) => c.image)!.name.toUpperCase()}` : "COLOR PHOTO SOON"}</span>}
-            <span className={`absolute top-4 left-4 font-display text-[10px] tracking-[0.3em] px-3 py-1 ${isSa ? "bg-blood text-white" : "bg-navy text-gold"}`}>
-              DROP 001 · COMING SOON
-            </span>
-            <EditionBadge edition={p.edition} className="absolute bottom-4 left-4" />
-          </div>
+          <ProductGallery
+            images={[shownImage, ...(p.gallery ?? [])]}
+            resetKey={shownImage}
+            alt={`${p.name} by ${p.brandName}`}
+            firstAltSuffix={color ? `, ${color}` : ""}
+            overlay={(i) => (
+              <>
+                {i === 0 && color && !chosen?.image && <span className="absolute bottom-4 right-4 font-display text-[9px] tracking-[0.3em] px-2 py-1 bg-black/75 text-white">{p.colors.find((c) => c.image) ? `SHOWN IN ${p.colors.find((c) => c.image)!.name.toUpperCase()}` : "COLOR PHOTO SOON"}</span>}
+                {i > 0 && <span className="absolute bottom-4 right-4 font-display text-[9px] tracking-[0.3em] px-2 py-1 bg-black/75 text-white">ON MODEL</span>}
+              </>
+            )}
+            badges={
+              <>
+                <span className={`absolute top-4 left-4 font-display text-[10px] tracking-[0.3em] px-3 py-1 ${isSa ? "bg-blood text-white" : "bg-navy text-gold"}`}>
+                  DROP 001 · COMING SOON
+                </span>
+                <EditionBadge edition={p.edition} className="absolute bottom-4 left-4" />
+              </>
+            }
+          />
 
           <div className="space-y-9">
             <div>
@@ -198,8 +212,8 @@ export default function ProductPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border mt-6">
               {more.map((m) => (
                 <Link key={m.slug} to={`/product/${m.slug}`} data-reveal className="lift group bg-card block">
-                  <div className="aspect-square overflow-hidden bg-[hsl(var(--cream))]">
-                    <img src={m.image} alt={m.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                  <div className="relative aspect-square overflow-hidden bg-[hsl(var(--cream))]">
+                    <SwapImage src={m.image} altSrc={m.gallery?.[0]} alt={m.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   </div>
                   <div className="p-4 flex justify-between gap-3"><p className="font-display text-sm tracking-[0.06em]">{m.name}</p><span className="text-sm tabular-nums shrink-0">{money(m.priceCents)}</span></div>
                 </Link>
