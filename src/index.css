@@ -251,3 +251,19 @@
 .theme-cream .ghost-nav { background: linear-gradient(180deg, hsl(40 33% 92% / .9), hsl(40 33% 92% / .0)); }
 @media (max-width: 767px) { body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track, .animate-marquee { animation: none !important; } }
+/* DANTANA x Lone Wolf Chronicles: heather charcoal with silver accents (text-gold reads as silver here) */
+.theme-heather {
+  --background: 220 3% 15%;
+  --foreground: 0 0% 95%;
+  --card: 220 3% 19%;
+  --card-foreground: 0 0% 95%;
+  --secondary: 220 3% 21%;
+  --muted: 220 3% 24%;
+  --muted-foreground: 0 0% 70%;
+  --border: 220 3% 30%;
+  --gold: 210 8% 78%;
+  --primary: 210 8% 78%;
+  --primary-foreground: 0 0% 8%;
+}
+.theme-heather .ghost-nav { background: linear-gradient(180deg, hsl(220 3% 15% / .92), hsl(220 3% 15% / 0)); }
+.moon-glow { background: radial-gradient(circle at 70% 30%, hsl(0 0% 92% / .22), hsl(0 0% 92% / .05) 22%, transparent 45%); }

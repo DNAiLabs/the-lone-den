@@ -10,8 +10,9 @@ import {
 
 const navItems = [
   { label: "SHOP", to: "/shop" },
-  { label: "WOLF N THORNS", to: "/shop?brand=wnt" },
-  { label: "SOFISTICATED ANARCHY", to: "/shop?brand=sa" },
+  { label: "WOLF N THORNS", to: "/brand/wolf-n-thorns" },
+  { label: "SOFISTICATED ANARCHY", to: "/brand/sofisticated-anarchy" },
+  { label: "DANTANA", to: "/brand/dantana" },
   { label: "DESIGNERS", to: "/marketplace" },
   { label: "SELL", to: "/sell" },
 ];

@@ -4,10 +4,14 @@ import { z } from "zod";
 import { toast } from "@/hooks/use-toast";
 import SiteFooter from "@/components/SiteFooter";
 import { submitWaitlist } from "@/lib/submissions";
-import { products, brands } from "@/data/products";
+import { products, brands, brandHref, dantanaLinks } from "@/data/products";
+import dtnWordmark from "@/assets/brand/dtn-dantana-wordmark.webp";
+import dtnMoonWolf from "@/assets/brand/dtn-lwc-moon-wolf.webp";
 import { useParallax, CountUp } from "@/lib/motion";
 
 const PEEK = ["wnt-hoodie", "wnt-jacket", "sa-hoodie", "sa-jacket-handcut"];
+const DTN_PEEK = ["dtn-pullover-hoodie", "dtn-gemini-bomber-jacket", "dtn-tee"];
+const dtnPeek = DTN_PEEK.map((slug) => products.find((p) => p.slug === slug)!).filter(Boolean);
 const peek = PEEK.map((slug) => products.find((p) => p.slug === slug)!).filter(Boolean);
 const brandLine = {
   wnt: "Elevated, clean streetwear for the calm wolf. Every piece carries the Gemini split — two wolves, one gold and one midnight. Minimal hits, heavyweight fabric, built to last.",
@@ -199,7 +203,7 @@ export default function Landing() {
         </div>
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10 pb-16 grid grid-cols-3 gap-4 text-center" data-reveal>
           {[
-            { n: 2, s: "", label: "BRANDS, ONE DEN" },
+            { n: 3, s: "", label: "COLLECTIONS, ONE DEN" },
             { n: products.length, s: "", label: "PIECES IN DROP 001" },
             { n: 3, s: "%", label: "FLAT SELLER FEE" },
           ].map((x) => (
@@ -241,11 +245,42 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* DANTANA x LONE WOLF CHRONICLES PEEK */}
+      <section className="border-t border-border bg-[#2a2b2e] text-[#f1f1f1] relative overflow-hidden">
+        <div className="absolute inset-0 moon-glow pointer-events-none" />
+        <div className="relative mx-auto max-w-[1400px] px-5 lg:px-10 py-20 md:py-24 grid lg:grid-cols-[1fr_1.6fr] gap-10 items-center">
+          <div data-reveal>
+            <img src={dtnMoonWolf} alt="LWC moon wolf" className="h-28 w-auto mb-5" loading="lazy" />
+            <p className="font-display text-[11px] tracking-[0.5em] text-[#c9ccd1] mb-3">☾ ALSO IN THE DEN · ARTIST MERCH</p>
+            <img src={dtnWordmark} alt="DANTANA" className="h-12 md:h-16 w-auto" loading="lazy" />
+            <p className="font-display text-xl md:text-2xl tracking-[0.2em] text-[#c9ccd1] mt-2">× LONE WOLF CHRONICLES</p>
+            <p className="mt-4 text-sm text-white/70 max-w-md leading-relaxed">Merch from DanTana Prilly. Everyday hip-hop streetwear with wolf-and-moon art, plus the Gemini capsule: two sides, one wolf.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to={brandHref("dtn")} className="min-h-[44px] inline-flex items-center px-6 bg-[#d5d8dc] text-black font-display text-[11px] tracking-[0.3em] hover:bg-white">SHOP DANTANA →</Link>
+              {dantanaLinks.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="min-h-[44px] inline-flex items-center px-4 border border-white/25 font-display text-[10px] tracking-[0.3em] hover:border-white">{l.label.toUpperCase()}</a>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3 md:gap-5">
+            {dtnPeek.map((p, i) => (
+              <Link key={p.slug} to={`/product/${p.slug}`} data-reveal style={{ ["--reveal-delay" as string]: `${i * 80}ms` }} className="lift group relative block overflow-hidden border border-white/10 bg-[#ecebe8]">
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <img src={p.image} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-all duration-700 blur-[2px] scale-105 group-hover:blur-0 group-hover:scale-110" />
+                  <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent" />
+                  <p className="absolute inset-x-3 bottom-3 font-display text-xs md:text-sm tracking-[0.04em] leading-tight text-white">{p.name}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ENTER THE DEN */}
       <section className="border-t border-border relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,hsl(var(--gold)/0.16),transparent_60%)]" />
         <div className="relative mx-auto max-w-[1000px] px-5 py-24 md:py-36 text-center" data-reveal>
-          <p className="font-display text-[11px] tracking-[0.5em] text-gold mb-5">THE FULL STORE · BOTH BRANDS · INDEPENDENT DESIGNERS</p>
+          <p className="font-display text-[11px] tracking-[0.5em] text-gold mb-5">THE FULL STORE · ALL THREE COLLECTIONS · INDEPENDENT DESIGNERS</p>
           <Link to="/shop" className="group inline-flex items-center justify-center gap-4 bg-gold text-black font-display text-lg md:text-2xl tracking-[0.35em] px-10 md:px-16 py-6 md:py-8 hover:bg-[hsl(var(--cream))] transition-colors duration-500 shadow-[0_20px_60px_-20px_hsl(var(--gold)/0.6)]">
             ENTER THE DEN
             <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>

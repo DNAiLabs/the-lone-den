@@ -107,7 +107,7 @@ export default function Checkout() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm leading-tight line-clamp-2">{i.name}</p>
-                    <p className="text-xs text-muted-foreground">{i.size ? `Size ${i.size}` : "One size"}</p>
+                    <p className="text-xs text-muted-foreground">{i.color ? `${i.color} · ` : ""}{i.size ? `Size ${i.size}` : "One size"}</p>
                   </div>
                   <span className="text-sm tabular-nums">{money(i.priceCents * i.qty)}</span>
                 </div>

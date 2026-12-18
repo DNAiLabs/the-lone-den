@@ -15,7 +15,7 @@ export function CartLine({ item, onNavigate, compact }: { item: CartItem; onNavi
           <div className="min-w-0">
             <p className="font-display text-[9px] tracking-[0.3em] text-gold truncate">{item.brand.toUpperCase()}</p>
             <Link to={item.href} onClick={onNavigate} className="font-display text-sm tracking-[0.04em] leading-tight hover:underline line-clamp-2">{item.name}</Link>
-            <p className="text-xs text-muted-foreground mt-1">{item.size ? `Size ${item.size}` : "One size"}{locked && " · 1 of 1"}</p>
+            <p className="text-xs text-muted-foreground mt-1">{item.color ? `${item.color} · ` : ""}{item.size ? `Size ${item.size}` : "One size"}{locked && " · 1 of 1"}</p>
           </div>
           <button onClick={() => remove(item.key)} aria-label={`Remove ${item.name}`} className="h-11 w-11 -mr-3 -mt-3 flex items-center justify-center text-muted-foreground hover:text-foreground">
             <X className="h-4 w-4" />

@@ -9,6 +9,7 @@ export type CartItem = {
   image: string;
   priceCents: number;
   size: string | null;
+  color?: string | null;    // chosen color name (house brands)
   qty: number;
   maxQty?: number;          // 1 for Hand-Cut 1-of-1s and seller listings
   href: string;
@@ -58,7 +59,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     open,
     setOpen,
     add: (item) => {
-      const key = `${item.kind}:${item.ref}:${item.size ?? "-"}`;
+      const key = `${item.kind}:${item.ref}:${item.size ?? "-"}:${item.color ?? "-"}`;
       setItems((xs) => {
         const hit = xs.find((x) => x.key === key);
         const max = item.maxQty ?? 10;

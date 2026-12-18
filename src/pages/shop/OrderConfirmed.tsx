@@ -22,7 +22,7 @@ export default function OrderConfirmed() {
               {o.items.map((i) => (
                 <div key={i.key} className="flex items-center gap-4 p-4">
                   <div className="h-16 w-14 shrink-0 bg-[hsl(var(--cream))] overflow-hidden">{i.image && <img src={i.image} alt="" className="h-full w-full object-cover" />}</div>
-                  <div className="flex-1 min-w-0"><p className="text-sm truncate">{i.name}</p><p className="text-xs text-muted-foreground">{i.size ? `Size ${i.size} · ` : ""}Qty {i.qty}</p></div>
+                  <div className="flex-1 min-w-0"><p className="text-sm truncate">{i.name}</p><p className="text-xs text-muted-foreground">{i.color ? `${i.color} · ` : ""}{i.size ? `Size ${i.size} · ` : ""}Qty {i.qty}</p></div>
                   <span className="text-sm tabular-nums">{money(i.priceCents * i.qty)}</span>
                 </div>
               ))}

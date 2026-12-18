@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { btnPrimary, btnGhost, inputCls } from "@/components/den-ui";
 import { money, useCart } from "@/lib/cart";
 import { getProductDetail, moreFromBrand } from "@/data/productDetails";
-import { brands } from "@/data/products";
+import { brandHref, brands, type BrandId } from "@/data/products";
 import { submitWaitlist } from "@/lib/submissions";
 import { useMeta } from "@/lib/useMeta";
 import OneOfOne, { EditionBadge } from "@/components/OneOfOne";
@@ -15,6 +15,8 @@ export default function ProductPage() {
   const { slug = "" } = useParams();
   const p = getProductDetail(slug);
   const [size, setSize] = useState<string | null>(null);
+  const [color, setColor] = useState<string | null>(null);
+  const [colorErr, setColorErr] = useState(false);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [joined, setJoined] = useState(false);
@@ -23,6 +25,8 @@ export default function ProductPage() {
 
   useEffect(() => {
     setSize(p && p.sizes.length === 1 ? p.sizes[0] : null);
+    setColor(p && p.colors.length === 1 ? p.colors[0].name : null);
+    setColorErr(false);
     setJoined(false);
     window.scrollTo(0, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -48,27 +52,32 @@ export default function ProductPage() {
 
   const isSa = p.brand === "sa";
   const accent = isSa ? "text-blood" : "text-gold";
+  const themeCls: Record<BrandId, string> = { wnt: "theme-cream", sa: "", dtn: "theme-heather" };
+  const chosen = p.colors.find((c) => c.name === color);
+  const shownImage = chosen?.image ?? p.image;
   const more = moreFromBrand(p.slug, p.brand);
 
   const join = async (e: FormEvent) => {
     e.preventDefault();
     if (!/^\S+@\S+\.\S+$/.test(email)) return toast.error("Enter a valid email.");
     if (!size && p.sizes.length > 1) return toast.error("Pick a size first.");
+    if (!color) return toast.error("Pick a color first.");
     setBusy(true);
-    await submitWaitlist(email, `${p.brandName}: ${p.name}${size ? ` (size ${size})` : ""}`);
+    await submitWaitlist(email, `${p.brandName}: ${p.name}${color ? ` (${color})` : ""}${size ? ` (size ${size})` : ""}`);
     setBusy(false);
     setJoined(true);
     toast.success("You're on the list for this piece.");
   };
 
   return (
-    <div className={`min-h-screen bg-background text-foreground transition-colors duration-700 ${isSa ? "" : "theme-cream"}`}>
+    <div className={`min-h-screen bg-background text-foreground transition-colors duration-700 ${themeCls[p.brand]}`}>
       <GhostHeader />
       <section className="mx-auto max-w-[1400px] px-5 lg:px-10 pt-24 md:pt-28 pb-16 space-y-4">
-        <Link to={`/shop?brand=${p.brand}`} className="inline-flex min-h-[44px] items-center font-display text-[10px] tracking-[0.4em] text-muted-foreground hover:text-gold">← {p.brandName.toUpperCase()}</Link>
+        <Link to={brandHref(p.brand)} className="inline-flex min-h-[44px] items-center font-display text-[10px] tracking-[0.4em] text-muted-foreground hover:text-gold">← {p.brandName.toUpperCase()}</Link>
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12">
           <div className="relative aspect-square bg-[hsl(var(--cream))] overflow-hidden lg:sticky lg:top-24 self-start">
-            <img src={p.image} alt={`${p.name} by ${p.brandName}`} className="absolute inset-0 h-full w-full object-cover" />
+            <img key={shownImage} src={shownImage} alt={`${p.name} by ${p.brandName}${color ? `, ${color}` : ""}`} className="absolute inset-0 h-full w-full object-cover animate-in fade-in duration-300" />
+            {color && !chosen?.image && <span className="absolute bottom-4 right-4 font-display text-[9px] tracking-[0.3em] px-2 py-1 bg-black/75 text-white">{p.colors.find((c) => c.image) ? `SHOWN IN ${p.colors.find((c) => c.image)!.name.toUpperCase()}` : "COLOR PHOTO SOON"}</span>}
             <span className={`absolute top-4 left-4 font-display text-[10px] tracking-[0.3em] px-3 py-1 ${isSa ? "bg-blood text-white" : "bg-navy text-gold"}`}>
               DROP 001 · COMING SOON
             </span>
@@ -88,6 +97,20 @@ export default function ProductPage() {
             {isSa && <OneOfOne />}
 
             <div>
+              <p className={`font-display text-[10px] tracking-[0.5em] mb-3 ${accent}`}>COLOR{color && <span className="text-foreground/80 tracking-[0.2em]"> · {color.toUpperCase()}</span>}</p>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Color">
+                {p.colors.map((c) => (
+                  <button key={c.name} type="button" role="radio" aria-checked={color === c.name} aria-label={c.name} title={c.name}
+                    onClick={() => { setColor(c.name); setColorErr(false); }}
+                    className={`h-11 w-11 rounded-full border-2 flex items-center justify-center transition-all ${color === c.name ? "border-gold scale-110" : "border-border hover:border-gold"}`}>
+                    <span className="h-8 w-8 rounded-full border border-black/15" style={{ background: c.hex }} />
+                  </button>
+                ))}
+              </div>
+              {colorErr && <p className="text-xs text-destructive mt-2">Pick a color.</p>}
+            </div>
+
+            <div>
               <p className={`font-display text-[10px] tracking-[0.5em] mb-3 ${accent}`}>SIZE</p>
               <div className="flex flex-wrap gap-2">
                 {p.sizes.map((s) => (
@@ -104,8 +127,10 @@ export default function ProductPage() {
               type="button"
               className={`${btnPrimary} w-full min-h-[52px]`}
               onClick={() => {
-                if (!size) { setSizeErr(true); return; }
-                cart.add({ kind: "product", ref: p.slug, name: p.name, brand: p.brandName, image: p.image, priceCents: p.priceCents, size: p.sizes.length > 1 ? size : null, maxQty: p.handCut ? 1 : 10, href: `/product/${p.slug}` });
+                if (!color) setColorErr(true);
+                if (!size) setSizeErr(true);
+                if (!size || !color) return;
+                cart.add({ kind: "product", ref: p.slug, name: p.name, brand: p.brandName, image: shownImage, priceCents: p.priceCents, size: p.sizes.length > 1 ? size : null, color, maxQty: p.handCut ? 1 : 10, href: `/product/${p.slug}` });
                 toast.success("Added to cart");
               }}
             >

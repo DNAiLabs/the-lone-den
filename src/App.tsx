@@ -28,6 +28,7 @@ import Cart from "./pages/shop/Cart.tsx";
 import Checkout from "./pages/shop/Checkout.tsx";
 import OrderConfirmed from "./pages/shop/OrderConfirmed.tsx";
 import SellHub from "./pages/SellHub.tsx";
+import BrandPage from "./pages/BrandPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -68,6 +69,7 @@ const App = () => (
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<Index />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/brand/:slug" element={<BrandPage />} />
           <Route path="/marketplace" element={<Marketplace />} />
           <Route path="/sell" element={<SellHub />} />
           <Route path="/sell/new" element={<SellNew />} />

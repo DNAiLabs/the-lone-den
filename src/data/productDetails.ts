@@ -8,10 +8,13 @@ export type SizeChart = { note: string; columns: string[]; rows: string[][] };
 export const brandStory: Record<BrandId, string> = {
   wnt: "Wolf N Thorns is the calm wolf: elevated, clean streetwear built on quiet confidence. Every piece carries the Gemini split — two wolves, one gold and one midnight, the duality everybody walks around with. Minimal hits, heavyweight fabric, made to be worn for years.",
   sa: "Sofisticated Anarchy is the wild wolf: loud, raw and covered in red graffiti. Core pieces are printed on washed, faded vintage-dye blanks for a rugged, lived-in look, so no two fades are quite the same.",
+  dtn: "DANTANA x Lone Wolf Chronicles is artist merch from DanTana Prilly: hip-hop streetwear you can wear every day, with wolf-and-moon art and the DANTANA wordmark.",
 };
 
 const handCutStory =
   "This is an Anarchy Hand-Cut piece: ripped and distressed by hand by the designer himself, founder Daniel, then numbered. It's a true 1 of 1, and no two are alike. Hand-Cut pieces ship a few days after you order.";
+
+const geminiStory = "Part of the Gemini capsule: two sides, one wolf. A quiet face and a loud one in the same piece.";
 
 type Spec = { kind: Kind; fabric: string; fit: string; print: string };
 
@@ -45,18 +48,31 @@ const specs: Record<string, Spec> = {
   "sa-tee-handcut": { kind: "tee", fabric: "6.5 oz heavyweight cotton jersey, washed vintage-dye black", fit: "Boxy, dropped shoulder", print: "Graffiti print; cut and ripped by hand" },
   "sa-sweatpants-handcut": { kind: "pants", fabric: "14 oz heavyweight cotton fleece, washed vintage-dye black", fit: "Relaxed straight leg, elastic waist with drawcord", print: "Graffiti print; knees and hem ripped by hand" },
   "sa-jacket-handcut": { kind: "jacket", fabric: "Rigid cotton denim, washed black, metal shank buttons", fit: "Classic trucker, slightly boxy", print: "Back print + hand-painted graffiti; ripped, bleached and frayed by hand, numbered 1 of 1 patch" },
+  "dtn-pullover-hoodie": { kind: "hoodie", fabric: "Heavyweight cotton-blend fleece, brushed interior", fit: "Relaxed, kangaroo pocket, lined hood", print: "Huge DANTANA full-back print (DTG)" },
+  "dtn-zip-hoodie": { kind: "hoodie", fabric: "Cotton-blend fleece, full zip", fit: "Relaxed", print: "LWC moon-wolf badge, left chest (DTG)" },
+  "dtn-tee": { kind: "tee", fabric: "Soft ringspun cotton jersey", fit: "Classic unisex fit", print: "Lone Wolf Chronicles wolf head, front center (DTG)" },
+  "dtn-long-sleeve-tee": { kind: "longsleeve", fabric: "Ringspun cotton jersey", fit: "Classic unisex fit, rib cuffs", print: "DANTANA printed down both sleeves (DTG)" },
+  "dtn-sweatpants": { kind: "pants", fabric: "Cotton-blend fleece", fit: "Jogger, elastic waist with drawcord, cuffed ankle", print: "LWC moon-wolf badge, left thigh (DTG)" },
+  "dtn-bomber-jacket": { kind: "jacket", fabric: "Nylon shell, rib collar, cuffs and hem", fit: "Classic bomber", print: "Lone Wolf Chronicles wolf head, upper back" },
+  "dtn-dad-hat": { kind: "hat", fabric: "Washed cotton twill, unstructured 6-panel", fit: "Adjustable strap back", print: "Embroidered LWC moon-wolf badge" },
+  "dtn-beanie": { kind: "beanie", fabric: "Acrylic rib knit, double-layer cuff", fit: "Cuffed, stretch fit", print: "Embroidered DANTANA on the cuff" },
+  "dtn-crew-socks": { kind: "socks", fabric: "Cotton-poly blend, cushioned sole", fit: "Crew height", print: "LWC monogram with small wolf on the outer calf" },
+  "dtn-gemini-hoodie-front-back": { kind: "hoodie", fabric: "Heavyweight cotton-blend fleece", fit: "Relaxed, lined hood", print: "Quiet front: small LWC monogram. Loud back: DANTANA with its upside-down mirror (DTG, 2 placements)" },
+  "dtn-gemini-long-sleeve": { kind: "longsleeve", fabric: "Ringspun cotton jersey", fit: "Classic unisex fit", print: "One sleeve solid DANTANA, the other running the opposite way" },
+  "dtn-gemini-split-wolf-tee": { kind: "tee", fabric: "Garment-dyed heavyweight cotton", fit: "Relaxed", print: "Split two-tone wolf + LONE WOLF CHRONICLES, front center (DTG)" },
+  "dtn-gemini-bomber-jacket": { kind: "jacket", fabric: "Nylon shell, black rib trim", fit: "Classic bomber", print: "Split two-tone wolf + LONE WOLF CHRONICLES, upper back" },
   "sa-socks": { kind: "socks", fabric: "Combed cotton blend, cushioned sole", fit: "Tube height", print: "Knit-in graffiti jacquard" },
 };
 
 const pieceLine: Record<Kind, Record<BrandId, string>> = {
-  tee: { wnt: "A clean heavyweight tee that holds its shape — the calm wolf at its most everyday.", sa: "A heavyweight tee on a washed, faded blank — rugged before you ever wear it." },
-  longsleeve: { wnt: "The layering piece: quiet, heavy, and built to drape.", sa: "Long sleeves, loud graffiti, faded vintage dye." },
-  hoodie: { wnt: "The heavyweight hoodie that anchors the collection — soft inside, structured outside.", sa: "Thick fleece, red graffiti, and a faded vintage wash that looks lived-in from day one." },
-  jacket: { wnt: "Outerwear with restraint: one clean detail, nothing extra.", sa: "Outerwear for the wild wolf — worn-in on day one." },
-  pants: { wnt: "Heavy fleece sweats cut clean enough to wear out of the house.", sa: "Heavy fleece sweats with a washed, faded vintage dye." },
-  hat: { wnt: "A crest you can wear every day.", sa: "The gold wolf, loud and front-and-center." },
-  beanie: { wnt: "A cuffed rib beanie with a quiet crest.", sa: "A cuffed beanie with a tag that looks like it was thrown up on a wall." },
-  socks: { wnt: "The split wolf, knit right in.", sa: "Graffiti from the ankle up." },
+  tee: { wnt: "A clean heavyweight tee that holds its shape — the calm wolf at its most everyday.", sa: "A heavyweight tee on a washed, faded blank — rugged before you ever wear it.", dtn: "Everyday tee, wolf on the front." },
+  longsleeve: { wnt: "The layering piece: quiet, heavy, and built to drape.", sa: "Long sleeves, loud graffiti, faded vintage dye.", dtn: "The DANTANA wordmark, running down the sleeves." },
+  hoodie: { wnt: "The heavyweight hoodie that anchors the collection — soft inside, structured outside.", sa: "Thick fleece, red graffiti, and a faded vintage wash that looks lived-in from day one.", dtn: "The hoodie you'll wear to the studio and everywhere after." },
+  jacket: { wnt: "Outerwear with restraint: one clean detail, nothing extra.", sa: "Outerwear for the wild wolf — worn-in on day one.", dtn: "A bomber with the wolf on your back." },
+  pants: { wnt: "Heavy fleece sweats cut clean enough to wear out of the house.", sa: "Heavy fleece sweats with a washed, faded vintage dye.", dtn: "Joggers with the moon-wolf badge." },
+  hat: { wnt: "A crest you can wear every day.", sa: "The gold wolf, loud and front-and-center.", dtn: "The moon-wolf badge, stitched." },
+  beanie: { wnt: "A cuffed rib beanie with a quiet crest.", sa: "A cuffed beanie with a tag that looks like it was thrown up on a wall.", dtn: "DANTANA across the cuff." },
+  socks: { wnt: "The split wolf, knit right in.", sa: "Graffiti from the ankle up.", dtn: "The LWC monogram, ankle up." },
 };
 
 const care: Record<Kind, string[]> = {
@@ -108,11 +124,12 @@ export function getProductDetail(slug: string): ProductDetail | null {
     ...p,
     brandName: brands[p.brand].name,
     kind: spec.kind,
-    story: `${pieceLine[spec.kind][p.brand]} ${brandStory[p.brand]}${p.handCut ? ` ${handCutStory}` : ""}`,
+    story: `${pieceLine[spec.kind][p.brand]} ${brandStory[p.brand]}${p.capsule === "gemini" ? ` ${geminiStory}` : ""}${p.handCut ? ` ${handCutStory}` : ""}`,
     details: [
       { label: "Fabric", value: spec.fabric },
       { label: "Fit", value: spec.fit },
       { label: "Print / finish", value: p.handCut && !/by hand/.test(spec.print) ? `${spec.print}; ripped and distressed by hand` : spec.print },
+      { label: "Colors", value: p.colors.map((c) => c.name).join(", ") },
       ...(p.edition ? [{ label: "Edition", value: p.edition }] : []),
       ...(p.brand === "sa" ? [{ label: "Ships", value: p.handCut ? "A few days after ordering (made by hand)" : "Direct" }] : []),
     ],
