@@ -19,6 +19,12 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        cream: "hsl(var(--cream))",
+        heather: "hsl(var(--heather))",
+        olive: "hsl(var(--olive))",
+        sand: "hsl(var(--sand))",
+        navy: "hsl(var(--navy))",
+        blood: "hsl(var(--blood))",
         gold: {
           DEFAULT: "hsl(var(--gold))",
           deep: "hsl(var(--gold-deep))",

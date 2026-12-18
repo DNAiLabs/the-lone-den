@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo+Black&family=Inter:wght@300;400;500;600;700&family=Permanent+Marker&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,7 +9,6 @@
    All colors HSL. All design tokens defined here.
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -27,6 +28,14 @@
     --gold: 44 65% 52%;
     --gold-deep: 41 60% 38%;
     --gold-soft: 44 70% 70%;
+
+    /* Streetwear palette (Wolf N Thorns / Sofisticated Anarchy) */
+    --cream: 40 33% 92%;
+    --heather: 0 0% 62%;
+    --olive: 75 18% 34%;
+    --sand: 36 30% 70%;
+    --navy: 222 45% 18%;
+    --blood: 357 78% 46%;
 
     --secondary: 0 0% 8%;
     --secondary-foreground: 0 0% 98%;
@@ -119,6 +128,16 @@
 }
 
 @layer utilities {
+  .font-graffiti {
+    font-family: 'Permanent Marker', 'Archivo Black', system-ui, sans-serif;
+  }
+  .marquee-track {
+    animation: den-marquee 40s linear infinite;
+  }
+  @keyframes den-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
   .font-display {
     font-family: 'Bebas Neue', 'Archivo Black', system-ui, sans-serif;
     letter-spacing: 0.02em;

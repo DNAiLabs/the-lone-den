@@ -7,6 +7,11 @@ import EarningsCalculator from "@/components/EarningsCalculator";
 import { submitWaitlist, submitSellerApplication, type SellerApplication } from "@/lib/submissions";
 import wolfThornsImg from "@/assets/card-wolfthorns.jpg";
 import anarchyImg from "@/assets/card-anarchy.jpg";
+import ShopTheDrop from "@/components/ShopTheDrop";
+import wntLogo from "@/assets/brand/wnt-logo.webp";
+import saLogo from "@/assets/brand/sa-logo.webp";
+import wntHero from "@/assets/products/wnt-hoodie.webp";
+import saHero from "@/assets/products/sa-hoodie.webp";
 
 const waitlistSchema = z.object({
   email: z.string().trim().email({ message: "Enter a valid email address" }).max(255),
@@ -84,6 +89,13 @@ const comparison = [
 
 export default function Landing() {
   const [email, setEmail] = useState("");
+  const [interest, setInterest] = useState("");
+
+  const joinForProduct = (productName: string) => {
+    setInterest(productName);
+    document.getElementById("waitlist")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    window.setTimeout(() => document.getElementById("waitlist-email")?.focus({ preventScroll: true }), 600);
+  };
   const [seller, setSeller] = useState({
     name: "",
     email: "",
@@ -103,9 +115,10 @@ export default function Landing() {
       return;
     }
     setBusy(true);
-    await submitWaitlist(parsed.data.email);
+    await submitWaitlist(parsed.data.email, interest);
     setBusy(false);
     setEmail("");
+    setInterest("");
     toast({ title: "YOU'RE ON THE LIST", description: "Welcome to the Den. Watch your inbox for Vol. I." });
   };
 
@@ -154,53 +167,113 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* HERO */}
-      <section className="relative min-h-[100svh] flex items-center overflow-hidden grain">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,hsl(44_65%_52%/0.10),transparent_55%)]" />
-        <div className="relative z-10 mx-auto max-w-[1400px] w-full px-6 lg:px-10 pt-32 pb-20">
-          <p className="font-display text-[11px] tracking-[0.6em] text-gold mb-6">✦ WAITLIST — VOL. I</p>
-          <h1 className="font-display text-[13vw] md:text-[7.5vw] lg:text-[6.5rem] leading-[0.86] tracking-[0.02em] max-w-5xl">
-            THE NEW UNDERGROUND MARKETPLACE FOR{" "}
-            <span className="text-gradient-gold">INDEPENDENT STREETWEAR.</span>
-          </h1>
-          <p className="mt-8 max-w-2xl text-base md:text-lg text-foreground/75 leading-relaxed">
-            Built for creators, collectors, and independent brands who bypass mainstream corporate
-            platforms. Lower fees, zero listing cuts, pure street culture.
-          </p>
+      {/* HERO — two wolves, one den */}
+      <section className="relative min-h-[100svh] pt-16 grid lg:grid-cols-2 overflow-hidden">
+        {/* Calm wolf — Wolf N Thorns */}
+        <div className="relative bg-[hsl(var(--cream))] text-black flex flex-col items-center justify-end px-6 pt-10 pb-10 lg:pb-16 min-h-[52svh]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,hsl(var(--sand)/0.55),transparent_65%)]" />
+          <img src={wntLogo} alt="Wolf N Thorns" className="relative h-24 md:h-32 w-auto mb-4" />
+          <img
+            src={wntHero}
+            alt="Wolf N Thorns Gemini Crest hoodie in navy"
+            className="relative w-full max-w-[460px] aspect-square object-cover mix-blend-multiply"
+          />
+          <p className="relative mt-4 font-display text-[11px] tracking-[0.5em] text-olive">THE CALM WOLF — WOLF N THORNS</p>
+        </div>
 
-          <form onSubmit={onWaitlist} className="mt-10 flex flex-col sm:flex-row gap-3 max-w-xl">
-            <label htmlFor="waitlist-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="waitlist-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              maxLength={255}
-              placeholder="you@domain.com"
-              className={field}
-            />
-            <button
-              type="submit"
-              disabled={busy}
-              className="bg-gold text-primary-foreground font-display text-xs tracking-[0.4em] px-8 py-4 hover:bg-foreground transition-colors duration-500 disabled:opacity-60"
-            >
-              JOIN WAITLIST
-            </button>
-          </form>
+        {/* Wild wolf — Sofisticated Anarchy */}
+        <div className="relative bg-black text-white flex flex-col items-center justify-end px-6 pt-10 pb-10 lg:pb-16 min-h-[52svh] grain">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,hsl(var(--blood)/0.28),transparent_60%)]" />
+          <img src={saLogo} alt="Sofisticated Anarchy" className="relative h-24 md:h-32 w-auto mb-4" />
+          <img
+            src={saHero}
+            alt="Sofisticated Anarchy hoodie in black with red graffiti"
+            className="relative w-full max-w-[460px] aspect-square object-cover"
+          />
+          <p className="relative mt-4 font-display text-[11px] tracking-[0.5em] text-blood">THE WILD WOLF — SOFISTICATED ANARCHY</p>
+        </div>
 
-          <div className="mt-6">
-            <Link
-              to="/app"
-              className="group inline-flex items-center gap-3 border border-foreground/30 font-display text-xs tracking-[0.4em] px-8 py-4 hover:border-gold hover:text-gold transition-colors duration-500"
-            >
-              EXPLORE LIVE DEMO
-              <span className="transition-transform group-hover:translate-x-1">→</span>
-            </Link>
+        {/* Center panel */}
+        <div className="lg:absolute lg:inset-x-0 lg:top-1/2 lg:-translate-y-1/2 z-10 flex justify-center px-4 py-10 lg:py-0 bg-[hsl(var(--heather)/0.15)] lg:bg-transparent">
+          <div className="w-full max-w-xl bg-black/90 lg:bg-black/85 backdrop-blur-sm border border-white/10 text-white p-6 md:p-8 shadow-2xl">
+            <p className="font-display text-[11px] tracking-[0.5em] text-gold mb-3">♊ GEMINI SEASON — DROP 001</p>
+            <h1 className="font-display text-5xl md:text-7xl leading-[0.88] tracking-[0.02em]">
+              TWO WOLVES.
+              <br />
+              <span className="text-[hsl(var(--cream))]">ONE </span>
+              <span className="font-graffiti text-blood tracking-normal">Den.</span>
+            </h1>
+            <p className="mt-4 text-sm md:text-base text-white/75 leading-relaxed">
+              Clean or chaos — you feed both. The Lone Den is the home of Wolf N Thorns and
+              Sofisticated Anarchy, and the new marketplace for independent streetwear.
+            </p>
+
+            <form id="waitlist" onSubmit={onWaitlist} className="mt-6 flex flex-col sm:flex-row gap-3">
+              <label htmlFor="waitlist-email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="waitlist-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                maxLength={255}
+                placeholder="you@domain.com"
+                className={field}
+              />
+              <button
+                type="submit"
+                disabled={busy}
+                className="bg-gold text-primary-foreground font-display text-xs tracking-[0.4em] px-8 py-4 hover:bg-[hsl(var(--cream))] transition-colors duration-500 disabled:opacity-60 whitespace-nowrap"
+              >
+                JOIN WAITLIST
+              </button>
+            </form>
+            {interest && (
+              <p className="mt-3 text-xs text-white/70">
+                Waitlist for: <span className="text-gold">{interest}</span>{" "}
+                <button type="button" onClick={() => setInterest("")} className="underline hover:text-white ml-1">
+                  clear
+                </button>
+              </p>
+            )}
+
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href="#shop"
+                className="group inline-flex items-center gap-3 border border-white/30 font-display text-[11px] tracking-[0.4em] px-6 py-3 hover:border-gold hover:text-gold transition-colors duration-500"
+              >
+                SHOP THE DROP
+                <span className="transition-transform group-hover:translate-y-0.5">↓</span>
+              </a>
+              <a
+                href="#apply"
+                className="inline-flex items-center gap-3 border border-white/15 font-display text-[11px] tracking-[0.4em] px-6 py-3 text-white/70 hover:text-white hover:border-white/50 transition-colors duration-500"
+              >
+                SELL ON THE DEN
+              </a>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* MARQUEE STRIP */}
+      <div className="overflow-hidden border-y border-black bg-olive text-[hsl(var(--cream))] py-3" aria-hidden="true">
+        <div className="marquee-track flex w-max gap-10 font-display text-sm tracking-[0.4em] whitespace-nowrap">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <span key={i} className="flex gap-10">
+              <span>WOLF N THORNS</span><span className="text-gold">✦</span>
+              <span className="font-graffiti tracking-normal text-[hsl(var(--blood))]">Sofisticated Anarchy</span><span className="text-gold">✦</span>
+              <span>TWO WOLVES ONE DEN</span><span className="text-gold">✦</span>
+              <span>DROP 001 COMING SOON</span><span className="text-gold">✦</span>
+              <span>3% FLAT SELLER FEES</span><span className="text-gold">✦</span>
+              <span>INDEPENDENT STREETWEAR ONLY</span><span className="text-gold">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <ShopTheDrop onWaitlist={joinForProduct} />
 
       {/* COMPARISON MATRIX */}
       <section className="border-t border-border">
@@ -294,13 +367,13 @@ export default function Landing() {
                         <span className="transition-transform group-hover:translate-y-1">↓</span>
                       </a>
                     ) : (
-                      <Link
-                        to="/app"
+                      <a
+                        href="#shop"
                         className="inline-flex items-center gap-3 border border-foreground/30 font-display text-[11px] tracking-[0.4em] px-6 py-4 hover:border-gold hover:text-gold transition-colors duration-500"
                       >
                         PREVIEW DROP
-                        <span className="transition-transform group-hover:translate-x-1">→</span>
-                      </Link>
+                        <span className="transition-transform group-hover:translate-y-1">↓</span>
+                      </a>
                     )}
                   </div>
                 </div>
