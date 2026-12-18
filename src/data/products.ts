@@ -17,10 +17,27 @@ export type Product = {
   name: string;
   brand: BrandId;
   image: string;
+  /** Price in cents (edit in PRICES below). */
+  priceCents: number;
   /** Anarchy Hand-Cut: 1-of-1, ripped and distressed by hand by the founder, numbered. */
   handCut?: boolean;
   /** Edition label shown as a badge, e.g. "1 of 1" (defaults to "1 of 1" for handCut). */
   edition?: string;
+};
+
+// ── Sample prices in whole dollars — edit freely. ──
+const PRICES: Record<string, number> = {
+  // Wolf N Thorns
+  "wnt-tee": 45, "wnt-pocket-tee-v2": 40, "wnt-pocket-tee-2": 40, "wnt-longsleeve": 55,
+  "wnt-hoodie": 85, "wnt-zip-hoodie": 90, "wnt-sweatpants": 75, "wnt-jacket": 120,
+  "wnt-hat-full": 35, "wnt-hat-crown": 35, "wnt-beanie-full": 30, "wnt-beanie-crown": 30,
+  "wnt-socks": 18, "wnt-robe": 160, "wnt-blazer": 180,
+  // Sofisticated Anarchy core (= WNT equivalent + $10)
+  "sa-tee": 55, "sa-longsleeve": 65, "sa-hoodie": 95, "sa-zip-hoodie": 100, "sa-sweatpants": 85,
+  "sa-jacket": 130, "sa-hat": 45, "sa-beanie": 40, "sa-socks": 28,
+  "sa-moto-jacket": 220, "sa-jersey": 75,
+  // Anarchy Hand-Cut — 1 of 1
+  "sa-tee-handcut": 95, "sa-hoodie-handcut": 165, "sa-sweatpants-handcut": 150, "sa-jacket-handcut": 240,
 };
 
 // [slug, name, brand, extras?] — add { handCut: true } as a 4th item for Anarchy Hand-Cut pieces.
@@ -63,6 +80,7 @@ export const products: Product[] = list.map(([slug, name, brand, extra]) => ({
   name,
   brand,
   image: img(slug),
+  priceCents: (PRICES[slug] ?? 0) * 100,
   ...extra,
   edition: extra?.edition ?? (extra?.handCut ? "1 of 1" : undefined),
 }));

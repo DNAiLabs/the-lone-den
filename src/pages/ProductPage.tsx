@@ -3,7 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import GhostHeader from "@/components/GhostHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { btnPrimary, inputCls } from "@/components/den-ui";
+import { btnPrimary, btnGhost, inputCls } from "@/components/den-ui";
+import { money, useCart } from "@/lib/cart";
 import { getProductDetail, moreFromBrand } from "@/data/productDetails";
 import { brands } from "@/data/products";
 import { submitWaitlist } from "@/lib/submissions";
@@ -17,6 +18,8 @@ export default function ProductPage() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [joined, setJoined] = useState(false);
+  const [sizeErr, setSizeErr] = useState(false);
+  const cart = useCart();
 
   useEffect(() => {
     setSize(p && p.sizes.length === 1 ? p.sizes[0] : null);
@@ -76,7 +79,8 @@ export default function ProductPage() {
             <div>
               <p className={`font-display text-[11px] tracking-[0.5em] ${accent}`}>{p.brandName.toUpperCase()}</p>
               <h1 className="font-display text-4xl md:text-5xl tracking-[0.04em] leading-tight mt-2">{p.name}</h1>
-              <p className="font-display text-lg tracking-[0.2em] mt-4 text-foreground/80">PRICE AT LAUNCH</p>
+              <p className="font-display text-2xl tracking-[0.08em] mt-4 tabular-nums">{money(p.priceCents)}</p>
+              {p.handCut && <p className="text-xs text-muted-foreground mt-1">1 of 1 — only one exists. Ships a few days later.</p>}
             </div>
 
             <p className="text-sm leading-relaxed text-foreground/85">{p.story}</p>
@@ -87,7 +91,7 @@ export default function ProductPage() {
               <p className={`font-display text-[10px] tracking-[0.5em] mb-3 ${accent}`}>SIZE</p>
               <div className="flex flex-wrap gap-2">
                 {p.sizes.map((s) => (
-                  <button key={s} type="button" onClick={() => setSize(s)}
+                  <button key={s} type="button" onClick={() => { setSize(s); setSizeErr(false); }}
                     className={`min-h-[44px] min-w-[52px] font-display text-xs tracking-[0.2em] px-4 border transition-colors ${size === s ? "border-gold text-gold" : "border-border hover:border-gold"}`}>
                     {s.toUpperCase()}
                   </button>
@@ -95,13 +99,27 @@ export default function ProductPage() {
               </div>
             </div>
 
+            {sizeErr && <p className="text-xs text-destructive -mt-6">Pick a size to add this to your cart.</p>}
+            <button
+              type="button"
+              className={`${btnPrimary} w-full min-h-[52px]`}
+              onClick={() => {
+                if (!size) { setSizeErr(true); return; }
+                cart.add({ kind: "product", ref: p.slug, name: p.name, brand: p.brandName, image: p.image, priceCents: p.priceCents, size: p.sizes.length > 1 ? size : null, maxQty: p.handCut ? 1 : 10, href: `/product/${p.slug}` });
+                toast.success("Added to cart");
+              }}
+            >
+              ADD TO CART · {money(p.priceCents)}
+            </button>
+
+            <p className="font-display text-[10px] tracking-[0.4em] text-muted-foreground pt-2">OR GET FIRST ACCESS AT LAUNCH</p>
             {joined ? (
               <p className="border border-gold/50 p-5 text-sm">You're on the waitlist{size ? ` for size ${size}` : ""}. We'll email you first when Drop 001 goes live.</p>
             ) : (
               <form onSubmit={join} className="space-y-3">
                 <input type="email" required placeholder="your@email.com" className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} />
-                <button className={`${btnPrimary} w-full`} disabled={busy}>JOIN THE WAITLIST FOR THIS PIECE</button>
-                <p className="text-xs text-muted-foreground">No checkout yet — waitlist gets first access and launch pricing.</p>
+                <button className={`${btnGhost} w-full min-h-[48px]`} disabled={busy}>JOIN THE WAITLIST FOR THIS PIECE</button>
+                
               </form>
             )}
 
@@ -158,7 +176,7 @@ export default function ProductPage() {
                   <div className="aspect-square overflow-hidden bg-[hsl(var(--cream))]">
                     <img src={m.image} alt={m.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   </div>
-                  <p className="p-4 font-display text-sm tracking-[0.06em]">{m.name}</p>
+                  <div className="p-4 flex justify-between gap-3"><p className="font-display text-sm tracking-[0.06em]">{m.name}</p><span className="text-sm tabular-nums shrink-0">{money(m.priceCents)}</span></div>
                 </Link>
               ))}
             </div>

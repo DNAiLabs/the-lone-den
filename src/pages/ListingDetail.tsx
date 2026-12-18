@@ -7,6 +7,8 @@ import { Avatar, btnPrimary, btnGhost } from "@/components/den-ui";
 import { useAuth } from "@/lib/auth";
 import { fetchListing, formatPrice, categoryLabel, instagramUrl, type Listing } from "@/lib/listings";
 import { isDemoMode } from "@/lib/supabase";
+import { useCart } from "@/lib/cart";
+import { toast } from "sonner";
 
 export default function ListingDetail() {
   const { id } = useParams();
@@ -14,6 +16,8 @@ export default function ListingDetail() {
   const [l, setL] = useState<Listing | null>(null);
   const [loading, setLoading] = useState(!isDemoMode);
   const [active, setActive] = useState(0);
+  const [size, setSize] = useState<string | null>(null);
+  const cart = useCart();
 
   useEffect(() => {
     if (!id) return;
@@ -72,7 +76,7 @@ export default function ListingDetail() {
                   <p className="font-display text-[10px] tracking-[0.5em] text-gold mb-3">SIZES</p>
                   <div className="flex flex-wrap gap-2">
                     {l.sizes.map((s) => (
-                      <span key={s} className="font-display text-xs tracking-[0.2em] px-3 py-2 border border-border">{s}</span>
+                      <button key={s} type="button" onClick={() => setSize(s)} className={`min-h-[44px] min-w-[52px] font-display text-xs tracking-[0.2em] px-3 border transition-colors ${size === s ? "border-gold text-gold" : "border-border hover:border-gold"}`}>{s}</button>
                     ))}
                   </div>
                 </div>
@@ -81,7 +85,17 @@ export default function ListingDetail() {
               {l.description && <p className="text-sm leading-relaxed text-foreground/85 whitespace-pre-line">{l.description}</p>}
 
               <div className="space-y-3">
-                <button className={`${btnPrimary} w-full`} disabled>CHECKOUT COMING SOON</button>
+                <button
+                  className={`${btnPrimary} w-full min-h-[52px]`}
+                  disabled={l.status !== "active" || user?.id === l.seller_id}
+                  onClick={() => {
+                    if (l.sizes.length > 1 && !size) return toast.error("Pick a size first.");
+                    cart.add({ kind: "listing", ref: l.id, name: l.title, brand: l.brand || (seller ? `@${seller.username}` : "Independent"), image: l.images[0] ?? "", priceCents: l.price_cents, size: size ?? l.sizes[0] ?? null, maxQty: 1, href: `/listing/${l.id}` });
+                    toast.success("Added to cart");
+                  }}
+                >
+                  {l.status === "sold" ? "SOLD" : "ADD TO CART"}
+                </button>
                 <div className="flex gap-3">
                   {mail && <a href={mail} className={`${btnGhost} flex-1`}>MESSAGE SELLER</a>}
                   {ig && <a href={ig} target="_blank" rel="noreferrer" className={`${btnGhost} flex-1`}>DM ON INSTAGRAM</a>}

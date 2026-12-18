@@ -4,6 +4,7 @@ import { brands, products, type BrandId } from "@/data/products";
 import wntLogo from "@/assets/brand/wnt-logo.webp";
 import saLogo from "@/assets/brand/sa-logo.webp";
 import OneOfOne, { EditionBadge } from "@/components/OneOfOne";
+import { money } from "@/lib/cart";
 
 type Filter = "all" | BrandId;
 
@@ -108,7 +109,7 @@ export default function ShopTheDrop() {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
                   />
                   <span className={`absolute top-2 left-2 sm:top-3 sm:left-3 font-display text-[8px] sm:text-[9px] tracking-[0.3em] px-2 py-1 ${isSa ? "bg-blood text-white" : "bg-navy text-[hsl(var(--gold))]"}`}>
-                    COMING SOON
+                    DROP 001
                   </span>
                   <EditionBadge edition={p.edition} className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3" />
                 </Link>
@@ -116,16 +117,17 @@ export default function ShopTheDrop() {
                   <span className={`font-display text-[9px] sm:text-[10px] tracking-[0.3em] mb-1 ${isSa ? "text-blood" : "text-olive"}`}>
                     {brands[p.brand].name.toUpperCase()}
                   </span>
-                  <h3 className="font-display text-base md:text-xl tracking-[0.04em] leading-tight mb-3">
+                  <h3 className="font-display text-base md:text-xl tracking-[0.04em] leading-tight mb-1">
                     <Link to={`/product/${p.slug}`} className="hover:underline underline-offset-4">{p.name}</Link>
                   </h3>
+                  <p className="text-sm tabular-nums mb-3 opacity-80">{money(p.priceCents)}</p>
                   <Link
                     to={`/product/${p.slug}`}
                     className={`mt-auto min-h-[44px] flex items-center justify-center font-display text-[10px] md:text-[11px] tracking-[0.25em] px-3 transition-colors duration-300 ${
                       isSa ? "bg-blood text-white hover:bg-white hover:text-black" : "bg-black text-[hsl(var(--cream))] hover:bg-olive"
                     }`}
                   >
-                    VIEW + WAITLIST
+                    {p.handCut ? "VIEW 1 OF 1" : "SHOP NOW"}
                   </Link>
                 </div>
               </article>

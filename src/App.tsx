@@ -22,6 +22,11 @@ import InstallPrompt from "./components/InstallPrompt";
 import MobileBottomBar from "./components/MobileBottomBar";
 import { RevealObserver } from "./lib/motion";
 import Shop from "./pages/Shop.tsx";
+import { CartProvider } from "./lib/cart";
+import CartDrawer from "./components/CartDrawer";
+import Cart from "./pages/shop/Cart.tsx";
+import Checkout from "./pages/shop/Checkout.tsx";
+import OrderConfirmed from "./pages/shop/OrderConfirmed.tsx";
 import SellHub from "./pages/SellHub.tsx";
 
 const queryClient = new QueryClient();
@@ -49,6 +54,7 @@ function ScrollToTop() {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
+    <CartProvider>
     <TooltipProvider>
       <Toaster />
       <Sonner />
@@ -57,6 +63,7 @@ const App = () => (
         <RevealObserver />
         <ScrollToTop />
         <MobileBottomBar />
+        <CartDrawer />
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<Index />} />
@@ -72,12 +79,16 @@ const App = () => (
           <Route path="/account/listings" element={<MyListings />} />
           <Route path="/listing/:id" element={<ListingDetail />} />
           <Route path="/product/:slug" element={<ProductPage />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order/confirmed" element={<OrderConfirmed />} />
           <Route path="/u/:username" element={<SellerProfile />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
+    </CartProvider>
   </AuthProvider>
   </QueryClientProvider>
 );

@@ -1,6 +1,8 @@
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
+import { useCart } from "@/lib/cart";
+import { ShoppingBag } from "lucide-react";
 import { Avatar } from "@/components/den-ui";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
@@ -13,6 +15,18 @@ const navItems = [
   { label: "DESIGNERS", to: "/marketplace" },
   { label: "SELL", to: "/sell" },
 ];
+
+function CartButton() {
+  const { count, setOpen } = useCart();
+  return (
+    <button onClick={() => setOpen(true)} aria-label={`Open cart, ${count} items`} className="relative h-11 w-11 flex items-center justify-center text-foreground/85 hover:text-gold transition-colors">
+      <ShoppingBag className="h-5 w-5" />
+      {count > 0 && (
+        <span key={count} className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-black text-[10px] font-bold flex items-center justify-center animate-in zoom-in-50 duration-300">{count}</span>
+      )}
+    </button>
+  );
+}
 
 function UserArea({ mobile }: { mobile?: boolean }) {
   const { user, profile, signOut } = useAuth();
@@ -101,8 +115,11 @@ export default function GhostHeader() {
             DEN GOODS <span className="text-[8px] tracking-[0.3em] text-gold align-top">SOON</span>
           </span>
           <UserArea />
+          <CartButton />
         </nav>
 
+        <div className="lg:hidden flex items-center gap-1">
+        <CartButton />
         <button
           className="lg:hidden min-h-[44px] min-w-[44px] font-display text-[11px] tracking-[0.4em] text-foreground/85 hover:text-gold"
           onClick={() => {
@@ -113,6 +130,7 @@ export default function GhostHeader() {
         >
           MENU
         </button>
+        </div>
       </div>
 
       <div id="mobile-nav" className="hidden lg:hidden bg-background/95 backdrop-blur border-t border-border">
